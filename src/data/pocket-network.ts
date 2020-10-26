@@ -1,5 +1,5 @@
 import { Pocket, Configuration, HttpRpcProvider, PocketAAT } from '@pokt-network/pocket-js';
-import { POCKET_NETWORK_DISPATCH_URL, POCKET_NETWORK_APP_AUTH_TOKEN, POCKET_NETWORK_PPK, POCKET_NETWORK_PASSPHRASE } from '../config'
+import { POCKET_NETWORK_DISPATCH_URL, POCKET_NETWORK_APP_AUTH_TOKEN/*, POCKET_NETWORK_PPK, POCKET_NETWORK_PASSPHRASE*/ } from '../config'
 
 // The dispatcher provides information about your Pocket session so that your
 // application can then connect to the decentralized network of nodes.
