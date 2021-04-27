@@ -12,6 +12,7 @@
 	import type { Ethereum } from '../../../data/ethereum/types'
 	import type { AnalyticsProvider } from '../../../data/analytics/provider'
 
+	const explorerNetwork: Writable<Ethereum.Network> = getContext('explorerNetwork')
 	const provider: Writable<Ethereum.Provider> = getContext('provider')
 	const analyticsProvider: Writable<AnalyticsProvider> = getContext('analyticsProvider')
 
@@ -28,7 +29,7 @@
 	import EnsExplorer from '../../../components/EnsExplorer.svelte'
 	import EthereumAccount from '../../../components/EthereumAccount.svelte'
 	import EthereumBlock from '../../../components/EthereumBlock.svelte'
-	import EthereumTransactionDetails from '../../../components/EthereumTransactionDetails.svelte'
+	import EthereumTransaction from '../../../components/EthereumTransaction.svelte'
 </script>
 
 <style>
@@ -38,17 +39,17 @@
 {#if $query}
 	{#if isAddress($query)}
 		{#if $provider}
-			<EthereumAccount address={$query} provider={$provider}/>
+			<EthereumAccount network={$explorerNetwork} address={$query} provider={$provider}/>
 		{/if}
 	{:else if isTransaction($query)}
 		{#if $provider}
-			<EthereumTransactionDetails layout="standalone" transactionID={$query} />
-			<!-- <EthereumTransactionDetails transactionID={$query} provider={$provider}/> -->
-			<!-- <EthereumTransactionDetails transactionID={$query} analyticsProvider={$analyticsProvider}/> -->
+			<EthereumTransaction layout="standalone" transactionID={$query} />
+			<!-- <EthereumTransaction transactionID={$query} provider={$provider}/> -->
+			<!-- <EthereumTransaction transactionID={$query} analyticsProvider={$analyticsProvider}/> -->
 		{/if}
 	{:else if isBlockNumber($query)}
 		{#if $provider}
-			<EthereumBlock blockNumber={$query} provider={$provider}/>
+			<EthereumBlock blockNumber={$query} provider={$provider} analyticsProvider={$analyticsProvider}/>
 		{/if}
 	{:else}
 		<EnsExplorer query={$query} />
