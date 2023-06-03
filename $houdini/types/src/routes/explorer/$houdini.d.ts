@@ -10,8 +10,8 @@ type EnsureDefined<T> = T extends null | undefined ? {} : T;
 type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends U ? keyof U : never> = U extends unknown ? { [P in Exclude<A, keyof U>]?: never } & U : never;
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 type PageParentData = Omit<EnsureDefined<import('../$houdini').LayoutData>, keyof LayoutData> & EnsureDefined<LayoutData>;
-type LayoutRouteId = RouteId | "/explorer" | "/explorer/[networkSlug=isNetworkSlug]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isBlockNumber]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEnsName]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEthereumAddress]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEthereumTransaction]" | "/explorer/bitcoin" | "/explorer/bitcoin/[query]"
-type LayoutParams = RouteParams & { networkSlug?: string,query?: string }
+type LayoutRouteId = RouteId | "/explorer" | "/explorer/[networkSlug=isNetworkSlugRedirect]" | "/explorer/[networkSlug=isNetworkSlugRedirect]/[...params]" | "/explorer/[networkSlug=isNetworkSlug]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isBlockNumber]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEnsName]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEthereumAddress]" | "/explorer/[networkSlug=isNetworkSlug]/[query=isEthereumTransaction]" | "/explorer/bitcoin" | "/explorer/bitcoin/[query]"
+type LayoutParams = RouteParams & { networkSlug?: string,params?: string,query?: string }
 type LayoutParentData = EnsureDefined<import('../$houdini').LayoutData>;
 						type MakeOptional<Target, Keys extends keyof Target> = Omit<Target, Keys> & {
 							[Key in Keys]?: Target[Key] | undefined | null
